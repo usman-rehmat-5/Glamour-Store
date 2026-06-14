@@ -1,0 +1,11 @@
+{
+  "name": "glamour-store",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev -- --host\"",
+    "start": "concurrently \"cd backend && npm start\" \"cd frontend && npm run dev -- --host\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

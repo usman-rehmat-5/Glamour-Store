@@ -1,0 +1,18 @@
+// authRoutes.js
+const express = require('express');
+const router = express.Router();
+const { register, login, googleLogin, getMe, updateProfile, addAddress, toggleWishlist, getWishlist, forgotPassword, resetPassword } = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
+
+router.post('/register', register);
+router.post('/login', login);
+router.post('/google', googleLogin);
+router.get('/me', protect, getMe);
+router.put('/profile', protect, updateProfile);
+router.post('/address', protect, addAddress);
+router.post('/wishlist/:productId', protect, toggleWishlist);
+router.get('/wishlist', protect, getWishlist);
+router.post('/forgot-password', forgotPassword);
+router.post('/reset-password/:token', resetPassword);
+
+module.exports = router;
